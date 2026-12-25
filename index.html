@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INSTINCT HQ</title>
+<style>
+:root{--bg:#08121e;--panel:#101f30;--panel2:#14283c;--line:#263d53;--text:#edf5ff;--muted:#9db0c4;--teal:#42d6bd;--gold:#f1c879;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#1b3951 0,#08121e 48%);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line);background:#091522dd;position:sticky;top:0;z-index:5}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:42px;height:42px;border:1px solid #4a7a8c;border-radius:13px;display:grid;place-items:center;color:var(--teal);font-size:25px;font-weight:bold;background:linear-gradient(145deg,#18394c,#0b1928);box-shadow:0 0 22px #42d6bd22}
+h1{font-size:19px;margin:0;letter-spacing:2px}.sub{color:var(--muted);font-size:11px;margin-top:4px}.live{color:var(--teal);font-size:12px;border:1px solid #28695f;padding:7px 11px;border-radius:30px}
+main{max-width:1300px;margin:auto;padding:22px}.welcome{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.welcome h2{margin:0 0 6px;font-size:25px}.welcome p{color:var(--muted);margin:0;font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{border:1px solid var(--line);background:#172b40;color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer;font:inherit;font-size:12px}button:hover{border-color:var(--teal)}button.primary{background:var(--teal);color:#06201e;border:0;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat,.panel{background:linear-gradient(145deg,#14283c,#0d1b2a);border:1px solid var(--line);border-radius:16px}.stat{padding:15px}.stat label{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin-top:8px}.stat small{color:var(--teal);font-size:11px}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr);gap:15px}.panel{padding:16px}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.panelhead h3{font-size:15px;margin:0}.hint{font-size:11px;color:var(--muted)}
+.office{height:470px;position:relative;overflow:hidden;border-radius:13px;background:radial-gradient(ellipse at center,#294b61 0,#142b40 48%,#0b1928 100%);perspective:900px}
+.office:before{content:"";position:absolute;inset:8% 8% 5%;background:repeating-linear-gradient(0deg,transparent 0 69px,#5c819022 70px),repeating-linear-gradient(90deg,transparent 0 69px,#5c819022 70px);transform:rotateX(58deg) scale(1.2);transform-origin:center bottom}
+.floor{position:absolute;left:7%;right:7%;bottom:7%;height:62%;transform:rotateX(57deg);transform-origin:center bottom;background:linear-gradient(135deg,#29465a,#172d42);border:2px solid #507086;border-radius:18px;box-shadow:0 22px 35px #0008}
+.roomtitle{position:absolute;top:14px;right:16px;font-size:12px;color:#b8d4e4;z-index:2}
+.desk{position:absolute;width:125px;height:67px;background:linear-gradient(145deg,#557185,#233e53);border:1px solid #7595a6;border-radius:8px;box-shadow:0 9px 0 #0a1724;transform:skewY(-8deg);z-index:2}
+.desk:before{content:"";position:absolute;width:55px;height:34px;background:#07121d;border:3px solid #78a4b4;border-radius:4px;top:-22px;left:35px;box-shadow:inset 0 0 15px #42d6bd55}
+.desk:after{content:"";position:absolute;width:12px;height:9px;background:#a5c2ca;top:-8px;left:57px}
+.d1{top:31%;left:12%}.d2{top:31%;left:42%}.d3{top:60%;left:20%}.d4{top:60%;left:58%}
+.agent{position:absolute;z-index:3;cursor:pointer;text-align:center;width:90px;transition:transform .5s}
+.agent:hover{transform:translateY(-9px) scale(1.05)}
+.avatar{width:43px;height:43px;border-radius:50%;margin:auto;background:linear-gradient(145deg,#f5d39a,#b76f57);border:3px solid #f3e0bd;box-shadow:0 5px 15px #0008;position:relative}
+.avatar:after{content:"";position:absolute;bottom:-13px;left:7px;width:24px;height:24px;border-radius:12px 12px 5px 5px;background:#3b7891;border:2px solid #b5d7df}
+.agent span{display:block;margin-top:15px;font-size:11px;background:#081522dd;border:1px solid #456579;padding:5px;border-radius:7px}
+.a1{top:24%;left:17%}.a2{top:24%;left:48%}.a3{top:53%;left:26%}.a4{top:53%;left:65%}
+.agent.busy .avatar{animation:bob 1.8s infinite ease-in-out}.agent.wait .avatar{filter:grayscale(.7)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.side{display:flex;flex-direction:column;gap:15px}.agentlist{display:grid;gap:8px}.agentrow{display:flex;align-items:center;gap:10px;padding:10px;background:#0b1928;border:1px solid #263d53;border-radius:11px;cursor:pointer}.mini{width:32px;height:32px;border-radius:50%;background:linear-gradient(145deg,#f5d39a,#b76f57);border:2px solid #e9d5b5}.agentrow b{font-size:12px}.agentrow small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:auto}.dot.wait{background:var(--gold)}
+.feed{display:grid;gap:10px}.event{border-right:2px solid var(--teal);padding:2px 10px;font-size:11px;color:#d6e5f2}.event small{display:block;color:var(--muted);margin-top:4px}
+.detail{min-height:160px;color:var(--muted);font-size:12px;line-height:1.8}.detail strong{color:var(--text)}
+footer{text-align:center;color:#71869a;font-size:10px;padding:20px}
+@media(max-width:800px){main{padding:14px}.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.welcome{align-items:start;flex-direction:column}.office{height:400px}.desk{width:100px}.a1{left:10%}.a2{left:48%}.a3{left:18%}.a4{left:62%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">I</div><div><h1>INSTINCT HQ</h1><div class="sub">AI ANIME PRODUCTION COMPANY</div></div></div>
+ <div class="live">● نموذج تفاعلي تجريبي</div>
+</header>
+<main>
+ <section class="welcome">
+  <div><h2>مركز قيادة الشركة</h2><p>تابع مقر الإنتاج والموظفين والمهام من مكان واحد.</p></div>
+  <div class="actions"><button onclick="toast('سيتم تفعيل إنشاء المهام عند ربط محرك الذكاء الاصطناعي.')">＋ مهمة جديدة</button><button class="primary" onclick="toast('هذه نسخة عرض؛ لا توجد عمليات إنتاج حقيقية متصلة بعد.')">تشغيل سير العمل</button></div>
+ </section>
+ <section class="stats">
+  <div class="stat"><label>إجمالي الموظفين</label><strong>4</strong><small>وكلاء تجريبيون</small></div>
+  <div class="stat"><label>مهام قيد التنفيذ</label><strong id="running">2</strong><small>حالة محاكاة</small></div>
+  <div class="stat"><label>بانتظار التسليم</label><strong id="waiting">2</strong><small>تحتاج متابعة</small></div>
+  <div class="stat"><label>قنوات يوتيوب</label><strong>1</strong><small>قناة أنمي تجريبية</small></div>
+ </section>
+ <section class="layout">
+  <div class="panel">
+   <div class="panelhead"><h3>المقر الافتراضي ثلاثي الأبعاد</h3><span class="hint">اضغط على أي موظف لعرض تفاصيله</span></div>
+   <div class="office">
+    <div class="roomtitle">الطابق الأول · استوديو إنتاج الأنمي</div><div class="floor"></div>
+    <div class="desk d1"></div><div class="desk d2"></div><div class="desk d3"></div><div class="desk d4"></div>
+    <div class="agent busy a1" onclick="showAgent(0)"><div class="avatar"></div><span>باحث الأنمي</span></div>
+    <div class="agent busy a2" onclick="showAgent(1)"><div class="avatar"></div><span>كاتب السيناريو</span></div>
+    <div class="agent wait a3" onclick="showAgent(2)"><div class="avatar"></div><span>مراجع الجودة</span></div>
+    <div class="agent wait a4" onclick="showAgent(3)"><div class="avatar"></div><span>منتج الفيديو</span></div>
+   </div>
+  </div>
+  <aside class="side">
+   <div class="panel"><div class="panelhead"><h3>فريق العمل</h3><span class="hint">4 وكلاء</span></div><div class="agentlist" id="agentlist"></div></div>
+   <div class="panel"><div class="panelhead"><h3>تفاصيل الموظف</h3><span class="hint">ملف تفاعلي</span></div><div class="detail" id="detail">اختر موظفًا من المقر أو القائمة لعرض وظيفته ومهمته وحالته.</div></div>
+   <div class="panel"><div class="panelhead"><h3>سجل النشاط</h3><span class="hint">أحداث توضيحية</span></div><div class="feed" id="feed"><div class="event">باحث الأنمي بدأ تجميع أفكار الحلقة.<small>محاكاة · الآن</small></div><div class="event">كاتب السيناريو يعمل على مسودة أولى.<small>محاكاة · منذ قليل</small></div><div class="event">مراجع الجودة ينتظر استلام النص.<small>محاكاة · انتظار</small></div></div></div>
+  </aside>
+ </section>
+ <footer>INSTINCT HQ · نموذج واجهة أولي فقط — لا يتصل حاليًا ببوت Instinct أو يوتيوب أو موظفين حقيقيين.</footer>
+</main>
+<script>
+const agents=[
+{name:"باحث الأنمي",role:"الأبحاث واختيار الأفكار",status:"يعمل",task:"جمع أفكار لفيديو عن شخصيات الأنمي",progress:"62%",tools:"بحث ومصادر محتوى"},
+{name:"كاتب السيناريو",role:"كتابة النصوص والحوار",status:"يعمل",task:"إعداد مسودة سيناريو الحلقة",progress:"38%",tools:"مساعد كتابة وقاعدة معرفة"},
+{name:"مراجع الجودة",role:"مراجعة النص والدقة",status:"ينتظر",task:"بانتظار استلام مسودة السيناريو",progress:"—",tools:"قائمة تدقيق ومراجعة"},
+{name:"منتج الفيديو",role:"تجميع الصوت والمشاهد",status:"ينتظر",task:"بانتظار النص المعتمد ومواد الإنتاج",progress:"—",tools:"أدوات تحرير وإنتاج فيديو"}
+];
+const list=document.getElementById('agentlist');
+agents.forEach((a,i)=>{const el=document.createElement('div');el.className='agentrow';el.innerHTML=`<div class="mini"></div><div><b>${a.name}</b><small>${a.role}</small></div><i class="dot ${a.status==='ينتظر'?'wait':''}"></i>`;el.onclick=()=>showAgent(i);list.appendChild(el)});
+function showAgent(i){const a=agents[i];document.getElementById('detail').innerHTML=`<strong>${a.name}</strong><br>القسم: ${a.role}<br>الحالة: ${a.status}<br>المهمة: ${a.task}<br>التقدم: ${a.progress}<br>الأدوات: ${a.tools}<br><br><span style="color:#f1c879">هذه بيانات تجريبية وليست تنفيذًا فعليًا.</span>`}
+function toast(msg){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#18364a;border:1px solid #42d6bd;color:white;padding:12px 18px;border-radius:12px;z-index:20;font-size:12px;max-width:90%;text-align:center';document.body.appendChild(t)}t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3200)}
+</script>
+</body></html>
